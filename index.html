@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>San Valentín</title>
+  <style>
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      display:flex;
+      min-height:100vh;
+      align-items:center;
+      justify-content:center;
+      margin:0;
+      background:#fff6fb;
+      color:#222;
+    }
+    .card{
+      background:white;
+      padding:28px;
+      border-radius:18px;
+      box-shadow:0 12px 30px rgba(0,0,0,.12);
+      width:min(520px, 92vw);
+      text-align:center;
+    }
+    a{
+      color:#d1006b;
+      font-weight:700;
+      text-decoration:none;
+    }
+    a:hover{ text-decoration:underline; }
+
+    #questionBox{ display:none; margin-top:18px; }
+    #question{
+      font-size:1.6rem;
+      margin:14px 0 18px;
+    }
+
+    .btnRow{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:0;
+      padding:12px 18px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:1rem;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    button:active{ transform: scale(0.98); }
+
+    #noBtn{ background:#eeeeee; }
+    #yesBtn{ background:#ff2d7a; color:white; transform-origin:center; }
+
+    #imageBox{ display:none; margin-top:18px; }
+    img{
+      width:100%;
+      border-radius:14px;
+      box-shadow:0 10px 25px rgba(0,0,0,.12);
+      display:block;
+    }
+    .hint{
+      font-size:.95rem;
+      opacity:.75;
+      margin-top:10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="startBox">
+      <a href="#" id="startLink">Haz clic aquí 💘</a>
+      <div class="hint">Al clicar saldrá la pregunta.</div>
+    </div>
+
+    <div id="questionBox">
+      <div id="question">¿Quieres ser mi San Valentín?</div>
+      <div class="btnRow">
+        <button id="noBtn" type="button">No</button>
+        <button id="yesBtn" type="button">Sí</button>
+      </div>
+      <div class="hint" id="noCountHint"></div>
+    </div>
+
+    <div id="imageBox">
+      <h2 style="margin:0 0 12px;">¡Yujuuu! 💖</h2>
+
+      <!-- Pon tu imagen en la misma carpeta con este nombre: lobito.png -->
+      <img id="lobitoImg" src="lobito.png" alt="Lobito con corazón" />
+    </div>
+  </div>
+
+  <script>
+    const startLink = document.getElementById("startLink");
+    const startBox = document.getElementById("startBox");
+    const questionBox = document.getElementById("questionBox");
+    const imageBox = document.getElementById("imageBox");
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const noCountHint = document.getElementById("noCountHint");
+
+    let yesScale = 1;
+    let noCount = 0;
+
+    startLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      startBox.style.display = "none";
+      questionBox.style.display = "block";
+      imageBox.style.display = "none";
+      yesScale = 1;
+      noCount = 0;
+      yesBtn.style.transform = `scale(${yesScale})`;
+      noCountHint.textContent = "";
+    });
+
+    noBtn.addEventListener("click", () => {
+      noCount += 1;
+      yesScale *= 2; // el doble cada vez
+      yesBtn.style.transform = `scale(${yesScale})`;
+      noCountHint.textContent = `Has dicho "No" ${noCount} vez/veces… 😅`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      questionBox.style.display = "none";
+      imageBox.style.display = "block";
+    });
+  </script>
+</body>
+</html>
